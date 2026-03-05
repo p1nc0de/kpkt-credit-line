@@ -26,4 +26,6 @@ export const api = {
 
   getWallet: (customerId) => request(`/wallet/${customerId}`),
   spend: (body) => request('/wallet/spend', { method: 'POST', body: JSON.stringify(body) }),
+
+  reset: () => request('/reset', { method: 'POST' }),
 };

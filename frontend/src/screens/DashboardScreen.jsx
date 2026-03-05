@@ -23,9 +23,11 @@ export default function DashboardScreen() {
   const [customer, setCustomer] = useState(null);
   const [walletBalance, setWalletBalance] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [resetting, setResetting] = useState(false);
   const navigate = useNavigate();
 
-  useEffect(() => {
+  const load = () => {
+    setLoading(true);
     Promise.all([
       api.getCustomer(CUSTOMER_ID),
       api.getWallet(CUSTOMER_ID),
@@ -33,7 +35,20 @@ export default function DashboardScreen() {
       setCustomer(c);
       setWalletBalance(w.balance_cents);
     }).finally(() => setLoading(false));
-  }, []);
+  };
+
+  useEffect(load, []);
+
+  const handleReset = () => {
+    if (!window.confirm('Reset demo data? This restores the original seed data for everyone.')) return;
+    setResetting(true);
+    api.reset().then(() => {
+      load();
+    }).catch(() => {
+      alert('Reset failed.');
+      setResetting(false);
+    });
+  };
 
   if (loading) return <LoadingSpinner />;
   if (!customer) return <div className="p-20"><p className="text-danger">Failed to load.</p></div>;
@@ -161,6 +176,20 @@ export default function DashboardScreen() {
       </div>
 
       <p className="app-footer">Licence No. KPKT-2024-ML-0042</p>
+
+      <div style={{ textAlign: 'center', marginBottom: 12 }}>
+        <button
+          onClick={handleReset}
+          disabled={resetting}
+          style={{
+            background: 'none', border: 'none', cursor: 'pointer',
+            fontSize: 11, color: 'var(--text-muted)', padding: '4px 8px',
+            textDecoration: 'underline', fontFamily: 'var(--font)',
+          }}
+        >
+          {resetting ? 'Resetting…' : 'Reset demo data'}
+        </button>
+      </div>
     </div>
   );
 }
