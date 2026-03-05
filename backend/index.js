@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 const app = express();
 
 app.use(cors());
@@ -10,7 +11,14 @@ app.use('/api/tranches', require('./routes/tranches'));
 app.use('/api/payments', require('./routes/payments'));
 app.use('/api/mandates', require('./routes/mandates'));
 
-const PORT = 3001;
+// Serve built frontend in production
+if (process.env.NODE_ENV === 'production') {
+  const distPath = path.join(__dirname, '../frontend/dist');
+  app.use(express.static(distPath));
+  app.get('*', (req, res) => res.sendFile(path.join(distPath, 'index.html')));
+}
+
+const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
-  console.log(`KPKT Credit Line API running on http://localhost:${PORT}`);
+  console.log(`KPKT Credit Line API running on port ${PORT}`);
 });

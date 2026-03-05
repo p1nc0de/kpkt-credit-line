@@ -4,6 +4,7 @@
   "description": "Malaysian revolving credit line prototype under KPKT moneylending licence",
   "scripts": {
     "dev": "concurrently --names \"API,UI\" --prefix-colors \"blue,green\" \"node backend/index.js\" \"npm --prefix frontend run dev\"",
+    "build": "npm --prefix frontend install && npm --prefix frontend run build",
     "seed": "node backend/seed.js",
     "start": "node backend/seed.js && NODE_ENV=production node backend/index.js"
   },
