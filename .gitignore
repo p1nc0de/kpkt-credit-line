@@ -3,5 +3,9 @@ frontend/node_modules/
 dist/
 frontend/dist/
 kpkt.db
+kpkt.db-shm
+kpkt.db-wal
 *.db
+*.db-shm
+*.db-wal
 .DS_Store
