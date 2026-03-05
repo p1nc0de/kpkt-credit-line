@@ -21,11 +21,18 @@ function daysUntil(str) {
 
 export default function DashboardScreen() {
   const [customer, setCustomer] = useState(null);
+  const [walletBalance, setWalletBalance] = useState(null);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
   useEffect(() => {
-    api.getCustomer(CUSTOMER_ID).then(setCustomer).finally(() => setLoading(false));
+    Promise.all([
+      api.getCustomer(CUSTOMER_ID),
+      api.getWallet(CUSTOMER_ID),
+    ]).then(([c, w]) => {
+      setCustomer(c);
+      setWalletBalance(w.balance_cents);
+    }).finally(() => setLoading(false));
   }, []);
 
   if (loading) return <LoadingSpinner />;
@@ -49,9 +56,23 @@ export default function DashboardScreen() {
     <div style={{ padding: '20px 16px 8px' }}>
       {/* Hero gauge */}
       <div className="card" style={{ padding: '20px 16px 16px', marginBottom: 12 }}>
-        <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
-          Your backup fund
-        </p>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
+          <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)' }}>Your backup fund</p>
+          {walletBalance !== null && (
+            <button
+              onClick={() => navigate('/wallet')}
+              style={{
+                display: 'flex', alignItems: 'center', gap: 6,
+                padding: '5px 12px', borderRadius: 20,
+                background: '#CCFBF1', border: 'none', cursor: 'pointer',
+                fontFamily: 'var(--font)',
+              }}
+            >
+              <span style={{ fontSize: 13 }}>👛</span>
+              <span style={{ fontSize: 13, fontWeight: 700, color: '#0d9488' }}>RM {fmtMYR(walletBalance)}</span>
+            </button>
+          )}
+        </div>
         <CreditGauge outstandingCents={outstanding_cents} availableCents={available_cents} />
       </div>
 

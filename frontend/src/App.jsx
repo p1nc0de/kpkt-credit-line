@@ -16,6 +16,7 @@ import AutoDebitPitchScreen from './screens/autodebit/AutoDebitPitchScreen';
 import AutoDebitBankScreen from './screens/autodebit/AutoDebitBankScreen';
 import AutoDebitConfirmScreen from './screens/autodebit/AutoDebitConfirmScreen';
 import ManualTransferScreen from './screens/ManualTransferScreen';
+import WalletScreen from './screens/WalletScreen';
 
 export const CUSTOMER_ID = 1;
 
@@ -41,6 +42,7 @@ export default function App() {
           <Route path="/autodebit/bank" element={<AutoDebitBankScreen />} />
           <Route path="/autodebit/confirm" element={<AutoDebitConfirmScreen />} />
           <Route path="/manual-transfer" element={<ManualTransferScreen />} />
+          <Route path="/wallet" element={<WalletScreen />} />
         </Routes>
       </div>
       <BottomNav />

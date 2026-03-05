@@ -23,4 +23,7 @@ export const api = {
   getMandate: (customerId) => request(`/mandates/${customerId}`),
   setMandate: (body) => request('/mandates', { method: 'POST', body: JSON.stringify(body) }),
   deleteMandate: (customerId) => request(`/mandates/${customerId}`, { method: 'DELETE' }),
+
+  getWallet: (customerId) => request(`/wallet/${customerId}`),
+  spend: (body) => request('/wallet/spend', { method: 'POST', body: JSON.stringify(body) }),
 };

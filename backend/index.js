@@ -10,6 +10,7 @@ app.use('/api/customers', require('./routes/customers'));
 app.use('/api/tranches', require('./routes/tranches'));
 app.use('/api/payments', require('./routes/payments'));
 app.use('/api/mandates', require('./routes/mandates'));
+app.use('/api/wallet', require('./routes/wallet'));
 
 // Serve built frontend in production
 if (process.env.NODE_ENV === 'production') {

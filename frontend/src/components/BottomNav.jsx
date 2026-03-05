@@ -2,9 +2,9 @@ import { useNavigate, useLocation } from 'react-router-dom';
 
 const TABS = [
   { path: '/dashboard', label: 'Home', icon: '🏠' },
+  { path: '/wallet', label: 'Wallet', icon: '👛' },
   { path: '/repay/options', label: 'Pay', icon: '💳' },
   { path: '/autodebit/pitch', label: 'Auto-debit', icon: '🔄' },
-  { path: '/manual-transfer', label: 'Transfer', icon: '🏦' },
 ];
 
 export default function BottomNav() {

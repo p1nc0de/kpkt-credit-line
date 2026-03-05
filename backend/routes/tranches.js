@@ -64,6 +64,12 @@ router.post('/draw', (req, res) => {
       insertSched.run(trancheId, row.installment_no, row.due_date, row.principal_cents, row.interest_cents, row.total_cents);
     }
 
+    // Credit wallet
+    db.prepare(`
+      INSERT INTO wallet_transactions (customer_id, amount_cents, description, category, ref_type, ref_id)
+      VALUES (?, ?, 'Credit line draw', 'credit', 'DRAW', ?)
+    `).run(customer_id, netDisbursed, trancheId);
+
     const firstDue = schedule[0];
     return {
       tranche_id: trancheId,
@@ -155,6 +161,12 @@ router.post('/refuel', (req, res) => {
     for (const row of schedule) {
       insertSched.run(newTrancheId, row.installment_no, row.due_date, row.principal_cents, row.interest_cents, row.total_cents);
     }
+
+    // Credit wallet with the top-up portion only (existing balance rolled over, not re-credited)
+    db.prepare(`
+      INSERT INTO wallet_transactions (customer_id, amount_cents, description, category, ref_type, ref_id)
+      VALUES (?, ?, 'Refuel top-up', 'credit', 'REFUEL', ?)
+    `).run(customer_id, topupToWallet, newTrancheId);
 
     const firstDue = schedule[0];
     return {
